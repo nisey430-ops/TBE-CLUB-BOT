@@ -1,0 +1,22 @@
+{
+  "name": "club-network-bot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TBE multi-server Discord club bot V2 with events, applications, staff clock-ins, custom roles, welcome/leave, levels, invite logs, GIFs, and daily messages.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "deploy": "node src/deploy-commands.js",
+    "start": "node src/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "chrono-node": "2.10.1",
+    "discord.js": "14.27.0",
+    "dotenv": "17.4.2",
+    "luxon": "3.7.2",
+    "tesseract.js": "7.0.0"
+  }
+}

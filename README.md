@@ -1,163 +1,182 @@
-# EASY WINDOWS VERSION
+# TBE CLUB NETWORK BOT — V2
 
-For Windows, start with **FIRST-TIME-SETUP.bat**. After setup, use **START-BOT.bat**.
+Multi-server Discord club management bot for events, staff, applications, community systems, logs, and scheduled messages.
 
-See `EASY-INSTRUCTIONS.txt` for the simplest instructions.
+## V2 features
 
----
+### Staff + Roblox clock-ins
+- Staff Roblox registration: `/staff register`
+- Saves Roblox username, optional Roblox user ID, and staff rank role
+- Clock In / Break / Resume / Clock Out / My Hours panel
+- Shift notes at clock-out
+- Staff profiles and worked-hour history
+- Active staff view
+- Automatic clock-out after 12 hours by default
 
-# Club Network Bot
+### Custom applications
+- Name applications anything you want
+- Add as many saved questions as you need
+- Applications can be opened/closed independently
+- Applicants answer privately in DMs
+- If DMs are blocked, the bot creates a temporary private application channel
+- Review team gets Accept / Deny / Interview / Pending / View Answers buttons
+- Accepted role can be given automatically
+- Interview creates a private interview channel
+- GIF/image URL support on application panels
 
-A multi-server Discord club management starter bot.
+### Welcome + leave
+- Custom welcome and leave channels
+- Custom messages with placeholders:
+  - `{user}`
+  - `{username}`
+  - `{server}`
+  - `{memberCount}`
+  - `{inviter}`
+- GIF/image URLs
+- Welcome auto-role
+- Test commands
 
-## Included now
+### Levels
+- Chat XP with anti-spam cooldown
+- Voice XP every 5 minutes
+- Event check-in XP bonus
+- `/rank`
+- `/leaderboard`
+- Level reward roles
+- Custom level-up GIF/image
 
-- Per-server club setup and saved settings
-- Owner/control dashboard
-- Open / close / club status controls
-- Flyer OCR event creator
-- Review -> edit -> confirm workflow before an event is posted
-- Event role ping
-- RSVP buttons
-- Event check-in button
-- Automatic 24h / 1h / 15m event reminders when a readable event time is detected
-- Upcoming event list
-- Cross-server network view
-- Announcement creator
-- Ticket panel + private ticket channels
-- Staff add/remove/list tools
-- Basic moderation logging hooks
-- JSON storage (easy starter database; can be swapped for PostgreSQL later)
+### Invite logs
+- Tracks which normal invite was used when Discord exposes it
+- Real invites
+- Left invites
+- Bonus invites
+- Invite leaderboard
+- Join/leave invite logs
+- Vanity/unknown invites are labeled unknown instead of guessed
 
-## Requirements
+### Full logs
+Separate channels can be configured for:
+- Join / leave
+- Deleted / edited messages
+- Staff clock-in activity
+- Invite activity
+- Applications
+- Member/ban moderation changes
 
-- Node.js 20+
-- A Discord application/bot
-- Bot permissions in each server you want it to manage
+### Custom roles + role panels
+- Create/delete/give/remove roles
+- Create as many saved role panels as your Discord server limits allow
+- Large panels automatically split across multiple select menus/messages
+- Single-choice or multi-choice panels
+- GIF/image URL on role panels
 
-## 1. Create the bot
+Discord itself limits how many total roles a server can have, so the bot cannot bypass Discord's server role limit.
 
-Go to the Discord Developer Portal, create an application, add a Bot, and copy:
+### Daily messages
+Create as many daily schedules as you want:
+- Good Morning
+- Good Night
+- Prayer
+- Custom
 
-- Application ID -> `CLIENT_ID`
-- Bot token -> `DISCORD_TOKEN`
+Each schedule supports:
+- Exact time
+- Timezone
+- Channel
+- Optional role ping
+- GIF/image URL
+- Multiple messages in a random rotation
 
-Do not share the bot token.
+### Existing V1 features still included
+- Multi-server settings
+- Flyer OCR event creation
+- Review/Edit/Confirm before event ping
+- Event RSVP and check-in
+- Event reminders
+- Club open/close
+- Announcements
+- Tickets
+- Network list
+- Owner/staff dashboard
 
-## 2. Enable bot intents
+## Discord Developer Portal settings
 
-In the Developer Portal -> Bot:
+For all V2 features, open your bot in the Discord Developer Portal -> **Bot** and enable:
 
-- Server Members Intent: ON
+- **Server Members Intent**
+- **Message Content Intent**
 
-The bot itself requests Guilds, GuildMembers, and GuildMessages.
+Message Content is needed for private application answers and message edit/delete logs.
 
-## 3. Install
+## Recommended Discord bot permissions
 
-```bash
-npm install
-```
+While testing, Administrator is easiest. If you narrow permissions later, the bot needs enough permission for the features you enable, including:
 
-Copy `.env.example` to `.env` and fill it out.
-
-For testing, put your test Discord server ID in `DEV_GUILD_ID`.
-
-## 4. Register slash commands
-
-```bash
-npm run deploy
-```
-
-If `DEV_GUILD_ID` is set, commands are registered to only that test server.
-If it is blank, commands are registered globally and Discord can take longer to update them.
-
-## 5. Start
-
-```bash
-npm start
-```
-
-## First commands
-
-Run `/setup` first in every server.
-
-Recommended:
-- club_name
-- event_role
-- staff_role
-- events_channel
-- club_channel
-- logs_channel
-- roblox_game
-- timezone
-
-Then use `/dashboard`.
-
-## Flyer event flow
-
-1. `/event flyer`
-2. Attach the event flyer.
-3. The bot runs OCR and extracts likely event information.
-4. It shows a private review.
-5. Use **Confirm & Post**, **Edit**, or **Cancel**.
-6. Confirm posts the flyer + formatted event information and pings the configured Event role.
-7. Members can RSVP and check in.
-
-Flyer reading is intentionally review-first because highly stylized flyers can be misread by OCR.
-
-## Important permissions
-
-The bot may need:
 - View Channels
 - Send Messages
 - Embed Links
 - Attach Files
 - Read Message History
-- Manage Channels (tickets/status channel names)
-- Manage Roles (staff add/remove)
-- Mention Everyone (only if you choose roles the bot is allowed to mention)
+- Manage Channels
+- Manage Roles
+- Manage Server / invite access for invite tracking
 
-For role management, the bot's role must be above the roles it needs to assign.
+The bot's Discord role must be ABOVE any roles it needs to create/manage/give.
 
-## Storage
+## First server setup
 
-Starter data is saved to `data/store.json`.
+Run:
 
-For a large public network, replace JSON storage with PostgreSQL or another production database.
+`/setup`
 
-## Main commands
+Then configure the extra systems you want:
 
-- `/setup`
-- `/dashboard`
-- `/club open`
-- `/club close`
-- `/club status`
-- `/event flyer`
-- `/event manual`
-- `/event list`
-- `/announce`
-- `/ticket-panel`
-- `/staff add`
-- `/staff remove`
-- `/staff list`
-- `/network`
+- `/logs setup`
+- `/welcome setup`
+- `/leave setup`
+- `/levels setup`
+- `/clock-panel`
+- `/application create`
+- `/rolepanel create`
+- `/daily create`
 
-## Next upgrades that fit this base
+## Application example
 
-The architecture is ready to expand with:
-- Roblox verification and group rank roles
-- applications
-- LOA and staff scheduling
-- staff clock-ins
-- guest lists
-- VIP reservations
-- DJ song requests
-- giveaways
-- birthdays
-- activity/minutes
-- analytics
-- partner/ally management
-- cross-server event broadcasting
-- anonymous confessions/reports
-- best-fit contests
-- web dashboard
+1. `/application create name:DJ Application`
+2. `/application add-question application:DJ Application question:What is your Roblox username?`
+3. Repeat `add-question` for every question.
+4. `/application configure application:DJ Application review_channel:#applications review_role:@Management accept_role:@DJ`
+5. `/application panel application:DJ Application channel:#apply-here`
+
+Members click **Apply** and answer privately.
+
+## Staff clock-in example
+
+1. Set the staff role in `/setup`.
+2. Post `/clock-panel`.
+3. Staff member runs `/staff register roblox_username:TheirRobloxName roblox_id:123456`.
+4. Staff uses the Clock In panel.
+
+## Daily message examples
+
+Good morning:
+`/daily create name:Morning type:Good Morning channel:#general time:09:00 message:Good morning family! Have a blessed day. timezone:America/New_York`
+
+Prayer:
+`/daily create name:Prayer type:Prayer channel:#general time:10:00 message:May everybody have peace, protection, wisdom, and a blessed day. timezone:America/New_York`
+
+Add more messages to the rotation with `/daily add-message`.
+
+## Updating commands
+
+V2 automatically syncs its slash commands into every Discord server the bot is currently in whenever it starts. You normally do not need to run `npm run deploy` after V2 updates.
+
+## Data
+
+The bot stores settings/history in:
+
+`data/store.json`
+
+Do not delete that file if you want to keep staff hours, applications, levels, invite stats, schedules, and server settings.
+
+On Sparked Host, normal Stop -> Start / Restart is fine. Avoid reinstalling the server after you have live data unless you first back up `data/store.json`.
