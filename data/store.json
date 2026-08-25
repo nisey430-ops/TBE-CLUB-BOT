@@ -1,0 +1,17 @@
+{
+  "guilds": {
+    "1541644263035506688": {
+      "guildId": "1541644263035506688",
+      "clubName": "Club BlueRoses",
+      "themeColor": "#00D9D9",
+      "timezone": "America/New_York",
+      "status": "CLOSED"
+    }
+  },
+  "events": {},
+  "tickets": {},
+  "counters": {
+    "event": 0,
+    "ticket": 0
+  }
+}
